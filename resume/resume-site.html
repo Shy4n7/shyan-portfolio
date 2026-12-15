@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shyan Paul S - Resume</title>
+<!-- Inter/A4 design. Content based on the October 2026 resume (Shyan_Paul_S_Resume_AI_Intern.pdf), with Dec 2026 updates.
+     Render: python3 -c "import weasyprint; weasyprint.HTML('resume.html').write_pdf('Shyan_Paul_Resume_Dec2026.pdf')" -->
+<style>
+  @page { size: A4; margin: 0.5in 0.55in 0.5in 0.55in; }
+  body { font-family: "Carlito", "Calibri", "Arial", sans-serif; font-size: 10pt; line-height: 1.24; color: #000; margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 17pt; font-weight: 700; margin: 0; text-align: center; }
+  .contact { font-size: 10pt; margin: 1pt 0 0; text-align: center; }
+  h2 { font-size: 11pt; font-weight: 700; text-transform: uppercase; margin: 7pt 0 2.5pt; padding-bottom: 0.5pt; border-bottom: 0.7pt solid #000; }
+  p { margin: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 3pt; }
+  .date { white-space: nowrap; padding-left: 8pt; }
+  ul { margin: 0.5pt 0 0; padding-left: 13pt; }
+  li { margin: 0 0 0.3pt; }
+  .k { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<h1>Shyan Paul S</h1>
+<p class="contact">Coimbatore, Tamil Nadu | <a href="mailto:shyanpaul7@gmail.com">shyanpaul7@gmail.com</a> | <a href="https://github.com/Shy4n7">github.com/Shy4n7</a> | <a href="https://www.linkedin.com/in/shyanpaul">linkedin.com/in/shyanpaul</a></p>
+
+<h2>Summary</h2>
+<p>Final-year AI/ML student who ships GenAI to production: built RAG chatbots for an internal platform (LlamaIndex, FAISS, Gemini, FastAPI) and cut response time 77% with a multi-model fallback chain. Built a GPT from scratch in PyTorch and trained vision ensembles. Seeking an ML / GenAI engineering internship.</p>
+
+<h2>Education</h2>
+<div class="row"><p><span class="k">B.Sc. Artificial Intelligence and Machine Learning</span>, Rathinam Global Deemed to be University, Coimbatore</p><p class="date">Expected 2027</p></div>
+<p>CGPA: 7.08/10</p>
+
+<h2>Technical Skills</h2>
+<p><span class="k">Languages:</span> Python, JavaScript, SQL</p>
+<p><span class="k">LLMs and GenAI:</span> RAG, LlamaIndex, FAISS, embeddings, Gemini API, prompt routing, multi-model fallback, response caching, transformers from scratch</p>
+<p><span class="k">Core ML:</span> scikit-learn, XGBoost, Isolation Forest, NumPy, Pandas, evaluation and calibration (ECE, AUC-PR)</p>
+<p><span class="k">Backend and MLOps:</span> FastAPI, Flask, React, Next.js, Docker, GitHub Actions, CI/CD, pytest, Cloudflare</p>
+
+<h2>Experience</h2>
+<div class="row"><p><span class="k">Machine Learning Intern</span>, AdroIT Technologies Innovative Solutions Pvt Ltd</p><p class="date">Jul 2026 to Oct 2026</p></div>
+<ul>
+  <li>Shipped a production PDF RAG chatbot to the internal platform (LlamaIndex, FAISS, Gemini, FastAPI, React).</li>
+  <li>Enabled natural-language database querying for non-technical users with a conversational RAG pipeline: intent routing, fuzzy login, role-based access control, and memory.</li>
+  <li>Cut chatbot response time <b>77%</b> (8.7s to 2s) with a multi-model Gemini fallback chain, and added a warm-start cache that serves cached queries in <b>3ms</b>.</li>
+  <li>Lowered API overhead and retrieval cost on the database chatbot by dropping LlamaIndex and making it admin-only.</li>
+</ul>
+<div class="row"><p><span class="k">Software Developer (contract)</span>, Niyosoft Technologies, Pollachi</p><p class="date">Nov 2026 to Present</p></div>
+<ul>
+  <li>Built billing and inventory software for <b>two</b> wholesale traders (client rollout Dec 2026), replacing a legacy VB6 system: a Flask web app with per-item GST, quotation mode, financial-year invoice numbering, and e-way bill prompts.</li>
+  <li>Added phone billing that prints at the shop over a Cloudflare Tunnel, Excel import, and sales reports; built the company website (Next.js on Cloudflare).</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="row"><p><span class="k">TinyGPT</span>, GPT from Scratch in PyTorch | <a href="https://github.com/Shy4n7/TinyGPT">github.com/Shy4n7/TinyGPT</a> | 5-day Medium series</p><p class="date">Aug 2026</p></div>
+<ul>
+  <li>Cut validation loss from <b>1.43 to 1.15</b> across three model versions (112k to 6.3M parameters) on Tiny Shakespeare, building multi-head attention, causal masking, and pre-LN blocks from scratch.</li>
+  <li>Achieved a <b>~2.8x</b> training speedup and <b>~45%</b> lower VRAM on a single GPU with mixed precision (AMP), step-based sampling, dropout, and AdamW weight decay.</li>
+</ul>
+<div class="row"><p><span class="k">Galaxy Morphology Classifier</span> | <a href="https://github.com/Shy4n7/GalaxyMorphologyClassifier">github.com/Shy4n7/GalaxyMorphologyClassifier</a></p><p class="date">Dec 2025 to Jan 2026</p></div>
+<ul>
+  <li>Reached <b>87.97%</b> accuracy on 17,736 Galaxy10 DECaLS images with a PyTorch soft-voting ensemble of ConvNeXt-Tiny, ResNeXt-50, and DenseNet-161, served via FastAPI and React with Grad-CAM overlays.</li>
+</ul>
+<div class="row"><p><span class="k">QViT-Exo</span>, Quantum-Enhanced Exoplanet Transit Classification | <a href="https://github.com/Shy4n7/QViT-Exo">github.com/Shy4n7/QViT-Exo</a></p><p class="date">Mar 2026 to Present</p></div>
+<ul>
+  <li>Cut false positives <b>56%</b> on 7,585 Kepler DR25 KOI samples (selective abstention, held-out data) with a Vision Transformer using quantum-enhanced attention and conformal prediction.</li>
+  <li>Reached <b>ECE=0.0313</b> and <b>AUC-PR=0.5950</b> on a held-out test set with a full pipeline from catalog ingestion to uncertainty calibration; <b>289</b> automated tests at <b>84%</b> coverage.</li>
+</ul>
+
+<h2>Open Source Contributions</h2>
+<ul>
+  <li><span class="k">scikit-learn:</span> rewrote the label-input docs for sklearn.metrics.cluster (PR #33912, <b>merged</b> in one review cycle, Apr 2026).</li>
+  <li><span class="k">PyTorch Examples:</span> fixed a silent learning-rate override on ImageNet checkpoint resume (PR #1420) and pinned DDP tutorial dependencies (PR #1421); both open, May 2026.</li>
+</ul>
+
+</body>
+</html>
