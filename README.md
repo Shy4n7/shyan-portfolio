@@ -7,7 +7,7 @@ Open `index.html` in a browser, or serve the folder (`python -m http.server 8765
 - No em dashes, no emojis, no photo of him, only verified facts, no invented metrics.
 - Light Anthropic palette (#F0EEE6 background, clay #C6613F, gold #DDB971, ink #141413).
 - Fonts: Instrument Serif (name and headings), Inter Tight (body), IBM Plex Mono, Caveat (hand notes).
-- Do not deploy publicly or push to a public repo yet.
+- The repo is public and served by GitHub Pages from `main` (December 2026).
 - Do not add Claude as a GitHub contributor.
 
 ## Current state
