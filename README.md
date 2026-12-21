@@ -1,5 +1,21 @@
 # Shyan Paul portfolio
 
+**A hand-drawn, single-file portfolio site for my AI and ML projects.**
+
+![Home page with an ink drawing of a moon, ladder and constellation](docs/screenshot.png)
+
+## Features
+
+- Each project opens on its own page, with a plain-language summary, results, limits and engineering details
+- Ink drawings and a night mode
+- Works without a build step, and respects reduced motion
+
+## Tech stack
+
+HTML, CSS, JavaScript and SVG, hosted on GitHub Pages. Python generates some of the drawings.
+
+## How to run
+
 Single-file site: `index.html` is the source, with no build step. `404.html` is the not-found page for the host.
 Open `index.html` in a browser, or serve the folder (`python -m http.server 8765`), to preview. `Shyan_Paul_Resume.pdf` must sit next to it.
 
@@ -26,3 +42,8 @@ Open `index.html` in a browser, or serve the folder (`python -m http.server 8765
 
 ## Test
 `test/t11.js` is a jsdom check: `cd test && npm install && node t11.js`.
+
+## What I learned
+
+- A site with several pages can live in one HTML file with hash routing, as long as unknown links get their own 404.
+- Writing down what a model cannot do makes its results easier to trust.
