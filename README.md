@@ -1,28 +1,34 @@
 # Shyan Paul portfolio
 
-Single-file site: `index.html` is the source, with no build step. `404.html` is the not-found page for the host.
-Open `index.html` in a browser, or serve the folder (`python -m http.server 8765`), to preview. `Shyan_Paul_Resume.pdf` must sit next to it.
+Live at https://shy4n7.github.io/shyan-portfolio/
+
+One page, no build step and no libraries: `index.html` holds the markup, styles and code. `404.html` is the not-found page for the host.
+To preview, serve the folder (`python -m http.server 8765`) and open http://localhost:8765. Opening the file directly won't load the moon.
 
 ## Rules Shyan set
 - No em dashes, no emojis, no photo of him, only verified facts, no invented metrics.
-- Light Anthropic palette (#F0EEE6 background, clay #C6613F, gold #DDB971, ink #141413).
-- Fonts: Instrument Serif (name and headings), Inter Tight (body), IBM Plex Mono, Caveat (hand notes).
+- Black background, warm white text (#F0EEE6), orange (#E2885D) only for full stops and the contact screen.
+- Fonts: Instrument Serif for names and reading, IBM Plex Mono for small labels and numbers. Both are in `fonts/` with their licences.
+- Every name ends in an orange full stop. A hollow one means unfinished.
 - The repo is public and served by GitHub Pages from `main` (December 2026).
 - Do not add Claude as a GitHub contributor.
 
-## Current state
-- Header: moon mark, nav About, Work, Experience, Contact with hand-drawn circle on the active link, dashed trail with a planet that moves with scroll.
-- Header also has a night-mode toggle (saved in localStorage).
-- Hero: "Shyan Paul" drawn in ink, lead "Head in the stars, feet on the ground", surreal moon scene.
-- About: "Hi, I'm Shyan.", a "how it started" story, links to the two pytorch/examples pull requests (in review), a Studies card, and the night room drawing (art/desk2.py generates art/desk2.svg; it is pasted into index.html).
-- Work: 3 big notebook cards plus "Smaller experiments" list. Each project has its own page via #hash routing.
-- Experience: "Now" card (open to ML and GenAI internships in 2027), timeline (Niyosoft Nov 2026 to now, AdroIT Jul to Oct 2026), proof strip, résumé and envelope email buttons.
-- Footer: dark night sky with a torn top edge, "Let's talk.", email with a Copy email button, links, telescope on a hill aimed at the moon, lantern cursor that reveals hidden drawings.
-- SEO: Person structured data, per-project titles and descriptions. Unknown #hash routes show an in-page 404.
+## How it works
+- **Moon:** a WebGL2 sphere lit for tonight's real phase, worked out from the visitor's clock (Meeus, main terms). It only draws while it is on screen. Without WebGL it falls back to `moon/still.jpg`.
+- **First line:** how far light has travelled since the page opened, updated once a second.
+- **Projects:** the scroll decides which name is open. Its full stop grows into the picture. A clip plays only once the list has stopped moving, one at a time.
+- **Project pages:** `#hash` routes in the same file. "Watch the trailer" grows the circle into the trailer.
+- **QViT-Exo page:** a planet transit to drag (a drawing, not the model) and "Still looking", the real TESS search. `hunt.js` is built by `tools/make_hunt.py` from the results in the QViT-Exo repo.
+- **So far:** experience and studies. **Say hello:** contact.
+- Reduced motion and data saver get still pictures and no movement.
 
-## Left to do
-1. resume/ holds the site résumé (HTML and PDF). It still says "Coimbatore"; Shyan may want it removed.
-2. Original résumés elsewhere still say 87.92% macro-average; the confirmed figure is 87.97%.
+## Files
+- `trailers/<project>.mp4` and `-tall.mp4`: the trailer, wide and for phones. `-loop.mp4` and `-mid.mp4`: silent loops for the circles. `-start.jpg`: the loop's first frame. `.jpg`: the still used when nothing plays.
+- `moon/`: colour and height maps from NASA's Scientific Visualization Studio.
+- `share.jpg`: the picture shown when the link is shared.
+- `resume/`: the site résumé, as HTML and PDF. `Shyan_Paul_Resume.pdf` in the root is the one the site links to.
 
-## Test
-`test/t11.js` is a jsdom check: `cd test && npm install && node t11.js`.
+Footage credits are on each project page under "Trailer credits".
+
+## Check
+`node test/check.js` checks that every file exists and the writing rules hold.
