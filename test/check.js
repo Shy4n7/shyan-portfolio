@@ -1,7 +1,7 @@
 // node test/check.js : every file the site asks for exists, and the writing rules hold
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), bad = [];
-const need = new Set(['hunt.js', 'share.jpg', 'Shyan_Paul_Resume.pdf', 'moon/still.jpg']);
+const need = new Set(['hunt.js', 'share.jpg', 'Shyan_Paul_Resume.pdf', 'moon/still.jpg', 'gpt/gpt.js', 'gpt/gpt.bin']);
 for (const w of [2048, 4096]) for (const n of ['moon', 'relief']) need.add(`moon/${n}-${w}.webp`);
 for (const [, f] of html.matchAll(/fonts\/([\w-]+\.woff2)/g)) need.add(`fonts/${f}`);
 const keys = [...html.matchAll(/\{k:'([\w-]+)'/g)].map(m => m[1]);

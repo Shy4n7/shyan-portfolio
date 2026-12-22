@@ -15,10 +15,12 @@ To preview, serve the folder (`python -m http.server 8765`) and open http://loca
 
 ## How it works
 - **Moon:** a WebGL2 sphere lit for tonight's real phase, worked out from the visitor's clock (Meeus, main terms). It only draws while it is on screen. Without WebGL it falls back to `moon/still.jpg`.
-- **First line:** how far light has travelled since the page opened, updated once a second.
+- **First line:** how far light has travelled since the page opened, in millions of km. The digits roll on once a second. The same count closes the contact screen.
 - **Projects:** the scroll decides which name is open. Its full stop grows into the picture. A clip plays only once the list has stopped moving, one at a time.
 - **Project pages:** `#hash` routes in the same file. "Watch the trailer" grows the circle into the trailer.
 - **QViT-Exo page:** a planet transit to drag (a drawing, not the model) and "Still looking", the real TESS search. `hunt.js` is built by `tools/make_hunt.py` from the results in the QViT-Exo repo.
+- **TinyGPT page:** version 2 of TinyGPT running in the visitor's browser. `gpt/gpt.js` is the model in plain JavaScript, `gpt/gpt.bin` its weights, written by `tools/export_gpt.py`. Retrained for this site on the first 90% of Tiny Shakespeare and checked on the last 10%.
+- **Hidden:** hold the orange full stop after the name on the front page.
 - **So far:** experience and studies. **Say hello:** contact.
 - Reduced motion and data saver get still pictures and no movement.
 
