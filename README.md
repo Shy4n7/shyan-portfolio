@@ -2,7 +2,7 @@
 
 Live at https://shy4n7.github.io/shyan-portfolio/
 
-One page, no build step and no libraries: `index.html` holds the markup, styles and code. `404.html` is the not-found page for the host.
+One page and no libraries: `index.html` holds the markup, styles and code. `404.html` is the not-found page for the host.
 To preview, serve the folder (`python -m http.server 8765`) and open http://localhost:8765. Opening the file directly won't load the moon.
 
 ## Rules Shyan set
@@ -17,7 +17,7 @@ To preview, serve the folder (`python -m http.server 8765`) and open http://loca
 - **Moon:** a WebGL2 sphere lit for tonight's real phase, worked out from the visitor's clock (Meeus, main terms). It only draws while it is on screen. Without WebGL it falls back to `moon/still.jpg`.
 - **First line:** how far light has travelled since the page opened, in millions of km. The digits roll on once a second. The same count closes the contact screen.
 - **Projects:** the scroll decides which name is open. Its full stop grows into the picture. A clip plays only once the list has stopped moving, one at a time.
-- **Project pages:** `#hash` routes in the same file. "Watch the trailer" grows the circle into the trailer.
+- **Project pages:** each has its own address, like `/tinygpt/`, so a shared link shows that project's name and picture. Those pages are copies of `index.html` with a different head, made by `node tools/make_pages.js`. **Run it after every change to `index.html`.** Old `#tinygpt` links still work. "Watch the trailer" grows the circle into the trailer.
 - **QViT-Exo page:** a planet transit to drag (a drawing, not the model) and "Still looking", the real TESS search. `hunt.js` is built by `tools/make_hunt.py` from the results in the QViT-Exo repo.
 - **TinyGPT page:** version 3 of TinyGPT running in the visitor's browser. `gpt/gpt.js` is the model, `gpt/worker.js` runs it on its own thread so the page stays smooth, `gpt/gpt.bin` (6.2 MB) holds its weights, written by `tools/export_gpt.py`. Retrained for this site with the settings in the TinyGPT repo on the first 90% of Tiny Shakespeare. Best loss on the last 10%: 1.485.
 - **SQL-RAG page:** a real SQLite database in the visitor's browser that they can try to break. `sql/worker.js` is built from `tools/sql-worker.src.js` (the build command is on its first line) and `sql/sqlite3.wasm` is SQLite itself. The people and feedback in it are made up. Below it, the In-Context Window RAG demo finds the rows for a question through the same database and shows the prompt a model would get. No model is called.
@@ -29,7 +29,7 @@ To preview, serve the folder (`python -m http.server 8765`) and open http://loca
 ## Files
 - `trailers/<project>.mp4` and `-tall.mp4`: the trailer, wide and for phones. `-loop.mp4` and `-mid.mp4`: silent loops for the circles. `-start.jpg`: the loop's first frame. `.jpg`: the still used when nothing plays.
 - `moon/`: colour and height maps from NASA's Scientific Visualization Studio.
-- `share.jpg`: the picture shown when the link is shared.
+- `share.jpg`: the picture shown when the link is shared. `share/<project>.jpg`: the same for each project, drawn by `tools/share.html`.
 - `resume/`: the site résumé, as HTML and PDF. `Shyan_Paul_Resume.pdf` in the root is the one the site links to.
 
 Footage credits are on each project page under "Trailer credits".

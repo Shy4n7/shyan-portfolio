@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- the picture shown when a project's link is shared: share.html?k=tinygpt&n=TinyGPT&o=one+line. Saved as share/<project>.jpg at 1200 by 630 -->
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif-latin-400-normal.woff2)}
+body{margin:0;width:1200px;height:630px;background:#000;color:#F0EEE6;font-family:"Instrument Serif";position:relative;overflow:hidden}
+img{position:absolute;left:96px;top:115px;width:400px;height:400px;border-radius:50%;object-fit:cover}
+div{position:absolute;left:556px;right:70px;top:0;height:630px;display:flex;flex-direction:column;justify-content:center}
+h1{font-weight:400;font-size:132px;line-height:1.02;letter-spacing:-.012em;margin:0;white-space:nowrap;width:max-content}
+i{display:inline-block;width:.135em;height:.135em;border-radius:50%;background:#E2885D;margin-left:.055em}
+p{margin:22px 0 0;font-size:38px;line-height:1.25;color:#A9A79F;text-wrap:balance}p+p{margin-top:30px;font-size:30px;color:#F0EEE6}
+</style>
+<img><div><h1></h1><p></p><p>Shyan Paul</p></div>
+<script>
+const q=new URLSearchParams(location.search),h=document.querySelector('h1');document.querySelector('img').src=`../trailers/${q.get('k')}.jpg`;
+h.append(q.get('n'),document.createElement('i'));document.querySelector('p').textContent=q.get('o');
+document.fonts.ready.then(()=>{let s=132;while(h.offsetWidth>570)h.style.fontSize=--s+'px'})
+</script>

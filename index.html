@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="./">
+<script>{const b=document.querySelector('base');b.href=b.href}</script>
 <title>Shyan Paul, AI and ML engineer</title>
 <meta name="description" content="Shyan Paul builds machine learning for the sky and software that ships: exoplanet hunting with quantum layers, galaxy classification, a GPT from scratch and more.">
+<link rel="canonical" href="https://shy4n7.github.io/shyan-portfolio/">
 <meta property="og:title" content="Shyan Paul, AI and ML engineer">
 <meta property="og:description" content="Head in the stars, feet on the ground. Projects in machine learning, astronomy and quantum computing.">
 <meta property="og:type" content="website">
@@ -122,7 +125,7 @@ dialog button{position:absolute;z-index:2;right:14px;top:max(12px,env(safe-area-
 </style>
 <script>
 // the opening plays once per visit, only on the front page
-try{if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!sessionStorage.getItem('fade'))document.documentElement.classList.add('intro')}catch(e){}
+try{if(!location.hash&&location.href.split(/[?#]/)[0].replace('index.html','')===document.baseURI&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!sessionStorage.getItem('fade'))document.documentElement.classList.add('intro')}catch(e){}
 </script>
 </head>
 <body>
@@ -258,7 +261,7 @@ METERS.forEach(m=>m(far()));setInterval(()=>{if(!home.hidden&&!document.hidden)M
 /* the projects you can try say so on the list */
 const INVITE={'qvit-exo':'Finds planets around other stars. <b>Move one yourself.</b>','sql-rag':'Ask a database in plain English, safely. <b>Try to break it.</b>',tinygpt:'A small GPT I wrote from scratch. <b>Make it write.</b>',galaxy:'Three models vote on a galaxy\'s shape. <b>Try to beat them.</b>'};
 /* the list: one line down the middle. The scroll says which name is open; its full stop becomes the picture */
-pin.innerHTML=PR.map(p=>`<li class="li"><div class="pv"><div class="disc">${img(p).replace(' src=',' data-src=')}</div></div><a class="nm" href="#${p.k}"><span class="t">${T(p)}</span></a><p class="one">${INVITE[p.k]||p.one}</p></li>`).join('');
+pin.innerHTML=PR.map(p=>`<li class="li"><div class="pv"><div class="disc">${img(p).replace(' src=',' data-src=')}</div></div><a class="nm" href="${p.k}/"><span class="t">${T(p)}</span></a><p class="one">${INVITE[p.k]||p.one}</p></li>`).join('');
 work.style.setProperty('--n',PR.length-1);
 const lis=$$('.li'),L=lis.map(l=>({l,pv:$('.pv',l),d:$('.disc',l),nm:$('.nm',l),t:$('.t',l),i:$('.t i',l),one:$('.one',l),on:false})),Z=.74;
 const G={},ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
@@ -508,17 +511,22 @@ function project(p){
   <div class="ln">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div>
   ${p.k==='qvit-exo'&&HS.length?HUNT_():''}
   <div class="more"><details><summary><span class="t">For engineers<i></i></span></summary><div class="op"><ul class="in"><li class="st">${e[0].join(', ')}</li>${e[1].map(x=>`<li>${x}</li>`).join('')}</ul></div></details>${HAS(p)?`<details><summary><span class="t">Trailer credits<i></i></span></summary><div class="op"><ul class="in">${CRED[p.k].map(x=>`<li>${cc(x)}</li>`).join('')}<li>Music: original, played on recorded instruments from VSCO 2 Community Edition (CC0)</li><li>Clips were cropped, turned, retimed and recoloured.</li></ul></div></details>`:''}</div></div>
-  <nav class="next" aria-label="Next project"><a href="#${nx.k}"><span>Next</span><span class="t">${T(nx)}</span></a></nav>`;
+  <nav class="next" aria-label="Next project"><a href="${nx.k}/"><span>Next</span><span class="t">${T(nx)}</span></a></nav>`;
   $('.next a',v).onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();leave(v,()=>{from=$('.next .t i',v).getBoundingClientRect();name=$('.next .t',v).getBoundingClientRect()},nx.k)};
   const b=$('.play',v);if(b)b.onclick=()=>film(p,b)}
 function show(isHome){if(isHome)setTimeout(spin);home.hidden=!isHome;v.hidden=isHome;if(isHome)measure();hd.classList.remove('top','end');const me=$('.me');me.innerHTML=isHome?'Shyan Paul':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg>Back';me.classList.toggle('bk',!isHome);isHome?me.removeAttribute('aria-label'):me.setAttribute('aria-label','Back to all projects');me.setAttribute('href',isHome?'#top':'#work')}
 $('.me').addEventListener('click',()=>{if(home.hidden)back='list'});
-const here=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}};let at=null;
-function go(h){try{history.pushState(null,'','#'+h)}catch(e){}route(h)}
+/* every project has its own address, like tinygpt/, so a shared link shows that project. Those pages are copies of this one, made by tools/make_pages.js. Old links like #tinygpt still work */
+const ROOT=new URL('.',document.baseURI),SITE='https://shy4n7.github.io/shyan-portfolio/',isP=h=>PR.some(p=>p.k===h);
+const here=()=>{try{const k=location.pathname.slice(ROOT.pathname.length).split('/')[0];return decodeURIComponent(location.hash.slice(1))||(isP(k)?k:'')}catch(e){return ''}};let at=null;
+const url=h=>ROOT.href+(isP(h)?h+'/':'#'+h);
+function go(h){try{history.pushState(null,'',url(h))}catch(e){}route(h)}
+/* the address phones and browsers copy when someone taps Share */
+const mark=k=>{const u=SITE+(k?k+'/':'');$('link[rel=canonical]').href=u;$('meta[property="og:url"]').content=u;if(k&&location.hash==='#'+k)try{history.replaceState(history.state,'',url(k))}catch(e){}};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();go(a.getAttribute('href').slice(1))});
 function route(h=here()){
   const hunt=h==='still-looking',p=PR.find(q=>q.k===(hunt?'qvit-exo':h));
-  at=h;stay();if($('dialog').open)$('dialog').close();if(wellBox.open)wellBox.close();
+  at=h;stay();mark(p?p.k:'');if($('dialog').open)$('dialog').close();if(wellBox.open)wellBox.close();
   if(p){live(-1);const o=from,nr=name,fr=frame;from=name=frame=null;clearTimeout(bigV);$$('video',v).forEach(kill);project(p);show(false);scrollTo({top:0,behavior:'instant'});document.title=p.n+', Shyan Paul';lastK=p.k;was=true;
     if(fr)$('.big',v).append(fr);const start=()=>{if(dlg.open||!v.isConnected||v.hidden)return;clip($('.big',v),p,'loop')};const build=()=>{const t=$('.try',v);if(t)DEMO[p.k][1](t);fold($('.more',v));run(v)};bigV=setTimeout(()=>{build();start()},o&&!RM?680:60);later=start;v.classList.remove('go');void v.offsetWidth;v.classList.add('go');v.classList.toggle('gl',!!nr);if(nr&&!RM)grow($('h1',v),nr,560);if(o&&!RM)grow($('.big',v),o,o.width<40?640:460);$('h1',v).focus({preventScroll:true});if(hunt&&$('#still'))$('#still').scrollIntoView({behavior:'instant'});return}
   if(h&&!document.getElementById(h)){live(-1);clearTimeout(bigV);$$('video',v).forEach(kill);show(false);document.title='Not found, Shyan Paul';v.innerHTML=`<div id="none"><h1 class="t">Nothing here<i class="no"></i></h1><p>That page doesn't exist.</p><a href="#work">See the projects</a></div>`;scrollTo(0,0);return}
