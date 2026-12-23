@@ -126,7 +126,10 @@ dialog button{position:absolute;z-index:2;right:14px;top:max(12px,env(safe-area-
 </style>
 <script>
 // the opening plays once per visit, only on the front page
-try{if(!location.hash&&location.href.split(/[?#]/)[0].replace('index.html','')===document.baseURI&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!sessionStorage.getItem('fade'))document.documentElement.classList.add('intro')}catch(e){}
+/* the opening plays on the first visit, and again from the top on every refresh of the front page */
+try{const again=(performance.getEntriesByType('navigation')[0]||{}).type==='reload',h=location.hash,front=location.href.split(/[?#]/)[0].replace('index.html','')===document.baseURI&&(!h||again&&(h==='#work'||h==='#top'));
+  if(front&&again){window.fresh=true;history.scrollRestoration='manual';if(h)history.replaceState(null,'',document.baseURI)}
+  if(front&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&(again||!sessionStorage.getItem('fade')))document.documentElement.classList.add('intro')}catch(e){}
 </script>
 </head>
 <body>
@@ -684,11 +687,14 @@ async function opening(){
   const load=glLoad().then(()=>{M.on=true;if(RM){M.alpha=1;M.t=1;draw();addEventListener('scroll',()=>vis&&draw(),{passive:true})}else spin()});load.catch(still).finally(rest);
   if(!intro)return;
   try{sessionStorage.setItem('fade','1')}catch(e){}
-  ['wheel','scroll','touchmove','keydown','pointerdown'].forEach(e=>addEventListener(e,text,{passive:true,once:true}));
+  ['wheel',window.fresh?'click':'scroll','touchmove','keydown','pointerdown'].forEach(e=>addEventListener(e,text,{passive:true,once:true}));
   await Promise.race([load.catch(()=>{}).then(()=>wait(1100)),wait(1500)]);
   if(root.classList.contains('intro'))root.classList.add('named');await wait(700);text()}
 
 measure();route();onScroll();opening();
+/* some browsers still jump to the old place after a refresh, so go back up until the page has settled or someone scrolls */
+if(window.fresh){const up=()=>window.fresh&&scrollY&&scrollTo({top:0,behavior:'instant'}),free=()=>{window.fresh=false};['wheel','touchmove','keydown','pointerdown'].forEach(e=>addEventListener(e,free,{passive:true,once:true}));
+  up();addEventListener('scroll',up,{passive:true});addEventListener('load',()=>{up();setTimeout(()=>{free();removeEventListener('scroll',up);history.scrollRestoration='auto'},400)})}
 </script>
 </body>
 </html>
