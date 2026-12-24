@@ -9,7 +9,7 @@ for (const k of keys) for (const f of ['.jpg', '-start.jpg', '.mp4', '-tall.mp4'
 for (const k of keys) need.add(`share/${k}.jpg`);
 for (const [f, t] of require('../tools/make_pages.js').files()) { need.add(f); const at = path.join(root, f); if (fs.existsSync(at) && fs.readFileSync(at, 'utf8') !== t) bad.push(`${f} is out of date, run node tools/make_pages.js`) }
 for (const f of need) if (!fs.existsSync(path.join(root, f))) bad.push(`missing ${f}`);
-if (keys.length !== 8) bad.push(`expected 8 projects, found ${keys.length}`);
+if (keys.length !== 9) bad.push(`expected 9 projects, found ${keys.length}`);
 for (const f of ['index.html', '404.html', 'README.md']) if (/[\u2014\u{1F300}-\u{1FAFF}]/u.test(fs.readFileSync(path.join(root, f), 'utf8'))) bad.push(`em dash or emoji in ${f}`);
 console.log(bad.length ? bad.join('\n') : `ok: ${keys.length} projects, ${need.size} files`);
 process.exit(bad.length ? 1 : 0);
