@@ -66,6 +66,8 @@ header,.hero p,main>section{transition:opacity .5s}
 .li{position:absolute;left:0;right:0;top:0;text-align:center;font-size:clamp(48px,13.4vw,128px);height:1.16em;will-change:transform}
 .li>*{pointer-events:auto}
 .nm{display:block;text-decoration:none;will-change:transform,opacity}.nm:focus-visible{outline:none}.nm:focus-visible .t{outline:2px solid var(--o);outline-offset:5px;border-radius:2px}
+/* the box that shows where the keyboard is: only for people using one */
+html:not(.keys) :focus-visible,html:not(.keys) .nm:focus-visible .t{outline:none}
 .nm .t{display:inline-block;position:relative;font-size:1em;padding:.04em 0 .12em}.nm .t i{transition:none}
 .pv{position:absolute;left:50%;bottom:calc(100% + 14px);width:var(--d);height:var(--d);margin-left:calc(var(--d)/-2);cursor:pointer;visibility:hidden}.pv .disc{width:100%;height:100%}
 .li .one{position:absolute;left:50%;top:100%;width:min(86vw,34ch);transform:translateX(-50%);font-size:20px;line-height:1.3;color:var(--dim);cursor:pointer;opacity:0;margin-top:2px;text-wrap:balance}.one b{font-weight:400;color:var(--w)}
@@ -165,7 +167,7 @@ const ROOM_AT=location.hostname==='shy4n7.github.io'?'/Sunfall/':'room/';
 const P = [
  {k:'sunfall', n:'Sunfall', one:'Will this solar storm hit Earth?', tags:['Forecasting','MLOps','Space weather'],
   lede:'The Sun throws out huge clouds, and most of them miss us. Sunfall reads NASA\'s records, gives each new cloud a chance of reaching Earth, and says when it would arrive. It grew out of my own research into why storm forecast scores look better than they are, which I\'ve written up as a paper.',
-  facts:[['91%','of calls right on 4,085 past clouds, each judged only with what was known that day. Always saying "miss" gets 87%'],['15 hrs','how far off its arrival time is, on average. A cloud takes 1 to 4 days to get here'],['10','checks watch NASA\'s records and the model, and ring when something looks wrong']],
+  facts:[['91%','of calls right on 4,085 past clouds, each judged only with what was known that day. Always saying "miss" gets 87%'],['24/7','its control room stays open, with new forecasts three times a day and nobody touching it'],['10','checks watch NASA\'s records and the model, and ring when something looks wrong']],
   honest:'On close calls it\'s right only 58% of the time, a little better than a coin. The paper hasn\'t been peer reviewed. For real warnings, use NOAA.',
   links:[['Read the code','https://github.com/Shy4n7/Sunfall'],['See the forecast',ROOM_AT+'index.html']]},
  {k:'qvit-exo', n:'QViT-Exo', one:'Finds planets around other stars, and says "not sure" when it should.', tags:['Quantum ML','Astronomy','Uncertainty'],
@@ -251,7 +253,7 @@ const HUNT_=()=>`<section class="hunt" id="still"><h2 class="t">Still looking<i 
 /* Sunfall's control room, live: two small files that the project publishes after each run. Without them the link still works */
 const ROOM=`<section class="hunt room" id="room"><h2 class="t">The control room<i></i></h2><p class="hon">Is a storm coming, and is everything working?</p>
 <div class="lamps" role="img" aria-label="Checks" hidden></div><p class="say2" aria-live="polite">Asking the control room.</p><p class="low"></p>
-<p class="hon">It runs by itself about once an hour, and every forecast is saved before anyone knows the outcome. The room shows each cloud on its way, what NASA\'s own model says, and a log of every check. There are switches that break things on purpose, so you can watch the alarms ring.</p>
+<p class="hon">It runs by itself three times a day, and every forecast is saved before anyone knows the outcome. The room shows each cloud on its way, what NASA\'s own model says, and a log of every check. There are switches that break things on purpose, so you can watch the alarms ring.</p>
 <div class="ln"><a href="${ROOM_AT}control.html" target="_blank" rel="noopener">Enter the control room</a></div></section>`;
 /* the story behind Sunfall, from Shyan's own notes */
 const HOW=`<section class="hunt how"><h2 class="t">How I got here<i></i></h2><p class="hon">The questions behind the paper.</p>
@@ -678,6 +680,8 @@ const wellBox=$('.well');
   addEventListener('pointermove',e=>{if(t&&Math.hypot(e.clientX-p0[0],e.clientY-p0[1])>14)let_()});['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>{if(t)let_()}));st.addEventListener('contextmenu',e=>e.preventDefault());
   console.log('Hold the orange full stop after my name.')
 })();
+
+addEventListener('keydown',e=>{if(e.key==='Tab'||/^Arrow/.test(e.key))root.classList.add('keys')},true);addEventListener('pointerdown',()=>root.classList.remove('keys'),true);
 
 /* the moon: a real sphere, NASA colour map and height map, one light. No library. */
 const orb=$('.orb'),cv=$('#moon');
