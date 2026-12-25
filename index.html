@@ -426,8 +426,8 @@ function byHand(el,ease){
   const h={go:!('ontouchstart' in window)};let s=null;if(h.go)return h;
   el.addEventListener('touchstart',e=>{const p=e.touches[0],k=ease(p);h.go=false;s=e.touches.length>1||k===null?null:{x:p.clientX,y:p.clientY,t:e.timeStamp,k}},{passive:true});
   el.addEventListener('touchmove',e=>{if(!s||!e.cancelable)return;
-    if(!h.go){const p=e.touches[0],dx=Math.abs(p.clientX-s.x),dy=p.clientY-s.y;if(Math.hypot(dx,dy)<4)return;
-      if(s.k===2||dx>Math.abs(dy)*.6||s.k&&(e.timeStamp-s.t>150||dy>0&&scrollY<1))h.go=true;else{s=null;return}}
+    if(!h.go){const p=e.touches[0],dx=Math.abs(p.clientX-s.x),dy=Math.abs(p.clientY-s.y);if(Math.hypot(dx,dy)<4)return;
+      if(s.k===2||dx>dy*.6||s.k&&e.timeStamp-s.t>150)h.go=true;else{s=null;return}}
     e.preventDefault()},{passive:false});
   return h}
 
@@ -470,7 +470,7 @@ function transit(box){
   const u1=.4,u2=.26,I=q=>{const m=Math.sqrt(Math.max(0,1-q));return 1-u1*(1-m)-u2*(1-m)*(1-m)},tot=Math.PI*(1-u1/3-u2/6);
   const loss=(px,py,k)=>{let s=0;for(let i=0;i<10;i++){const r=k*(i+.5)/10;for(let j=0;j<24;j++){const t=(j+.5)*Math.PI/12,a=px+r*Math.cos(t),b=py+r*Math.sin(t),q=a*a+b*b;if(q<1)s+=I(q)*r}}return s*(k/10)*(Math.PI/12)/tot};
   const N=96,sp=1.66;let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,noise=Array.from({length:N},()=>Math.sqrt(-2*Math.log(rnd()))*Math.max(-2.2,Math.min(2.2,Math.cos(6.283*rnd())))*2e-4).map(n=>Math.max(-4.2e-4,Math.min(4.2e-4,n)));
-  let w=0,px=-1.5,py=-.18,pl=0,auto=!RM,cur=[],key='',on=true,raf=0,lt=0,drag=null,off=[0,0];if(RM)px=0;
+  let w=0,px=-1.5,py=-.18,pl=0,auto=!RM,cur=[],key='',on=true,raf=0,lt=0,drag=null,off=[0,0],tm=0;if(RM)px=0;
   const curve=()=>{const k=pl+'|'+py.toFixed(2);if(k===key)return;key=k;cur=noise.map((n,i)=>-loss(-sp+2*sp*(i+.5)/N,py,PL[pl][0])+n)};
   function paint(){
     const W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio||1,2.5);if(!W)return;if(c.width!==Math.round(W*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
@@ -488,10 +488,11 @@ function transit(box){
   function loop(t){raf=0;if(!c.isConnected)return;const dt=Math.max(0,Math.min(.05,(t-lt)/1000));lt=t;if(auto){px+=dt*.42;if(px>1.62)px=-1.62;paint()}if(on&&auto)raf=requestAnimationFrame(loop)}
   const go=()=>{if(!raf&&auto&&on){lt=performance.now();raf=requestAnimationFrame(loop)}};
   const at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left-r.width/2)/w,(e.clientY-r.top-w-6)/w]},near=e=>{const[a,b]=at(e);return Math.hypot(a-px,b-py)*w<Math.max(44,PL[pl][0]*w+22)};
-  const put=e=>{const[a,b]=at(e);auto=false;px=Math.max(-1.62,Math.min(1.62,a+off[0]));if(drag!=='curve')py=Math.max(-.9,Math.min(.9,b+off[1]));paint()},hand=byHand(c,p=>{const[a,b]=at(p);return near(p)?2:+(a*a+b*b<1)}),wait=e=>e.pointerType==='touch'&&!hand.go;
-  c.addEventListener('pointerdown',e=>{const t=e.pointerType==='touch',n=t&&near(e),r=c.getBoundingClientRect(),[a,b]=at(e);off=n?[px-a,py-b]:[0,0];drag=!n&&e.clientY-r.top>2*w+20?'curve':'planet';c.setPointerCapture(e.pointerId);if(n)auto=false;if(!t)put(e)});
-  c.addEventListener('pointermove',e=>drag&&!wait(e)&&put(e));['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,e=>{if(drag&&n==='pointerup'&&wait(e))put(e);drag=null}));
-  c.addEventListener('keydown',e=>{const s={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(s){e.preventDefault();auto=false;px=Math.max(-1.62,Math.min(1.62,px+s));paint()}});
+  const put=e=>{const[a,b]=at(e);auto=false;px=Math.max(-1.62,Math.min(1.62,a+off[0]));if(drag!=='curve')py=Math.max(-.9,Math.min(.9,b+off[1]));paint()},hand=byHand(c,p=>{const[a,b]=at(p);return near(p)||a*a+b*b<1.1?2:0}),wait=e=>e.pointerType==='touch'&&!hand.go;
+  const on_=()=>{clearTimeout(tm);if(!RM&&!auto)tm=setTimeout(()=>{auto=true;go()},450)}; // let go, and the planet carries on from there
+  c.addEventListener('pointerdown',e=>{clearTimeout(tm);const t=e.pointerType==='touch',n=t&&near(e),r=c.getBoundingClientRect(),[a,b]=at(e);off=n?[px-a,py-b]:[0,0];drag=!n&&e.clientY-r.top>2*w+20?'curve':'planet';c.setPointerCapture(e.pointerId);if(n)auto=false;if(!t)put(e)});
+  c.addEventListener('pointermove',e=>drag&&!wait(e)&&put(e));['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,e=>{if(drag){if(n==='pointerup'&&wait(e))put(e);drag=null;on_()}}));
+  c.addEventListener('keydown',e=>{const s={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(s){e.preventDefault();clearTimeout(tm);auto=false;px=Math.max(-1.62,Math.min(1.62,px+s));paint()}});
   const sel=i=>{pl=i;bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));cap.textContent=PL[i][1];paint()};bs.forEach((b,i)=>b.onclick=()=>sel(i));
   new IntersectionObserver(e=>{on=e[0].isIntersecting;go()}).observe(c);new ResizeObserver(paint).observe(c);sel(0);go()}
 
@@ -736,14 +737,14 @@ function draw(){
   gl.uniform2f(U.c,cx*dp,H-cy*dp);gl.uniform1f(U.f,F*dp);gl.uniform1f(U.d,M.d);gl.uniform1f(U.al,M.alpha);
   gl.uniform3f(U.L,-sn(a)*cs(e),sn(e),cs(a)*cs(e));gl.uniformMatrix3fv(U.R,true,mul(Ry,mul(Rx,Rz)));gl.drawArrays(gl.TRIANGLES,0,3)}
 function loop(t){raf=0;const dt=Math.max(0,Math.min(.05,(t-lt)/1000||0));lt=t;
-  if(!grab){M.vy*=Math.pow(.04,dt);M.yaw+=(M.vy+(M.on?.075:0))*dt;M.pitch*=Math.pow(.35,dt)}
+  if(!grab){M.vy*=Math.pow(.04,dt);M.yaw+=(M.vy-(M.on?.075:0))*dt;M.pitch*=Math.pow(.35,dt)} // left alone it turns west to east, the way the real one does
   if(M.on&&M.t<1){M.t=Math.min(1,M.t+dt/(2.8+1.8*THIN));enter(M.t)} // a soft edge crosses from left to right while the light comes round
   const calm=M.t>=1&&!grab&&Math.abs(M.vy)<.02&&scrollY===M.sy;if(!calm||t-(M.dt||0)>30){M.dt=t;M.sy=scrollY;draw()} // half the frames are plenty for a slow spin
   if(vis&&!home.hidden&&!RM&&!document.hidden&&!wellBox.open)raf=requestAnimationFrame(loop)}
 const spin=()=>{if(!raf&&M.ready){lt=performance.now();raf=requestAnimationFrame(loop)}};
 document.addEventListener('visibilitychange',spin);
 /* turn it by hand */
-let grab=null;const palm=byHand(orb,()=>M.on&&!RM?1:null);
+let grab=null;const palm=byHand(orb,()=>M.on&&!RM?2:null);
 orb.addEventListener('pointerdown',e=>{if(!M.on||RM)return;grab={x:e.clientX,y:e.clientY,t:performance.now()};orb.setPointerCapture(e.pointerId);orb.classList.add('grab')});
 orb.addEventListener('pointermove',e=>{if(!grab||e.pointerType==='touch'&&!palm.go)return;const n=performance.now(),R=orb.clientWidth/2,dx=(e.clientX-grab.x)/R,dy=(e.clientY-grab.y)/R;M.yaw-=dx;M.pitch=Math.max(-.7,Math.min(.7,M.pitch-dy));M.vy=.6*M.vy+.4*Math.max(-7,Math.min(7,-dx/Math.max(.008,(n-grab.t)/1000)));grab={x:e.clientX,y:e.clientY,t:n}});
 const drop=()=>{if(grab&&performance.now()-grab.t>90)M.vy=0;grab=null;orb.classList.remove('grab')};orb.addEventListener('pointerup',drop);orb.addEventListener('pointercancel',drop);
