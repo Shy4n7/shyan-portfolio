@@ -158,12 +158,14 @@ try{const again=(performance.getEntriesByType('navigation')[0]||{}).type==='relo
 <dialog class="well" aria-label="Gravity well"><canvas tabindex="-1" autofocus></canvas><p aria-live="polite"></p><button type="button">Close</button></dialog>
 <script src="hunt.js"></script>
 <script>
+/* Sunfall publishes its own page beside this one. Anywhere else, a saved copy in room/ is used */
+const ROOM_AT=location.hostname==='shy4n7.github.io'?'/Sunfall/':'room/';
 const P = [
  {k:'sunfall', n:'Sunfall', one:'Will this solar storm hit Earth?', tags:['Forecasting','MLOps','Space weather'],
   lede:'The Sun throws out huge clouds, and most of them miss us. Sunfall reads NASA\'s records, gives each new cloud a chance of reaching Earth, and says when it would arrive. It grew out of my own research into why storm forecast scores look better than they are, which I\'ve written up as a paper.',
   facts:[['91%','of calls right on 4,085 past clouds, each judged only with what was known that day. Always saying "miss" gets 87%'],['15 hrs','how far off its arrival time is, on average. A cloud takes 1 to 4 days to get here'],['10','checks watch NASA\'s records and the model, and ring when something looks wrong']],
   honest:'On close calls it\'s right only 58% of the time, a little better than a coin. The paper hasn\'t been peer reviewed. For real warnings, use NOAA.',
-  links:[['Read the paper','room/sunfall-paper.pdf'],['Read the code','https://github.com/Shy4n7/Sunfall'],['See the forecast','room/index.html']]},
+  links:[['Read the code','https://github.com/Shy4n7/Sunfall'],['See the forecast',ROOM_AT+'index.html']]},
  {k:'qvit-exo', n:'QViT-Exo', one:'Finds planets around other stars, and says "not sure" when it should.', tags:['Quantum ML','Astronomy','Uncertainty'],
   lede:'A planet-hunting project. It searches a star\'s brightness for dips, lets several small models judge each one, and sets aside the cases it is unsure about. I also tested whether a tiny quantum circuit helps.',
   facts:[['77%','of known planets found and accepted in a blind test (227 of 293)'],['10%','of false alarms wrongly accepted in the same test (25 of 253)'],['0','measurable gain from the quantum circuit']],
@@ -245,7 +247,6 @@ const HUNT_=()=>`<section class="hunt" id="still"><h2 class="t">Still looking<i 
 <div class="ln"><a href="https://github.com/Shy4n7/QViT-Exo/blob/main/results/TESS_HUNT_RUN_2026-12-21.md" target="_blank" rel="noopener">Read the first results</a><a href="https://github.com/Shy4n7/QViT-Exo/blob/main/TESS_HUNT.md" target="_blank" rel="noopener">How the search works</a></div></section>`;
 
 /* Sunfall's control room, live: two small files that the project publishes after each run. Without them the link still works */
-const ROOM_AT='room/';
 const ROOM=`<section class="hunt room" id="room"><h2 class="t">The control room<i></i></h2><p class="hon">Is a storm coming, and is everything working?</p>
 <div class="lamps" role="img" aria-label="Checks" hidden></div><p class="say2" aria-live="polite">Asking the control room.</p><p class="low"></p>
 <p class="hon">It runs by itself about once an hour, and every forecast is saved before anyone knows the outcome. The room shows each cloud on its way, what NASA\'s own model says, and a log of every check. There are switches that break things on purpose, so you can watch the alarms ring.</p>
