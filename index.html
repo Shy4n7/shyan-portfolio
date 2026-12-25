@@ -250,6 +250,11 @@ const HUNT_=()=>`<section class="hunt" id="still"><h2 class="t">Still looking<i 
 <h3>Two worth a closer look</h3><p class="hon">In later searches, two dips held up well enough to write up as planet candidates. If they are planets, TIC 93011440 has one about 2.8 times as wide as Earth, and TIC 219816151 has one about 1.1 times as wide. Neither is confirmed, no expert has reviewed them, and NASA's own software had already picked up the second one.</p>
 <div class="ln"><a href="https://github.com/Shy4n7/QViT-Exo/blob/main/results/TESS_HUNT_RUN_2026-12-21.md" target="_blank" rel="noopener">Read the first results</a><a href="https://github.com/Shy4n7/QViT-Exo/blob/main/TESS_HUNT.md" target="_blank" rel="noopener">How the search works</a></div></section>`;
 
+/* QViT-Exo's control room is a page of its own in qvit-exo/room/, and reads the search's public log on GitHub by itself */
+const QROOM=`<section class="hunt room"><h2 class="t">The control room<i></i></h2><p class="hon">Is the search running, and has it found anything?</p>
+<p class="hon" style="margin-top:18px">GitHub searches 100 new stars a night. The room replays the last search star by star, shows why each signal was turned away, and counts the ones still waiting for me to look at.</p>
+<div class="ln"><a href="qvit-exo/room/" target="_blank" rel="noopener">Enter the control room</a></div></section>`;
+
 /* Sunfall's control room, live: two small files that the project publishes after each run. Without them the link still works */
 const ROOM=`<section class="hunt room" id="room"><h2 class="t">The control room<i></i></h2><p class="hon">Is a storm coming, and is everything working?</p>
 <div class="lamps" role="img" aria-label="Checks" hidden></div><p class="say2" aria-live="polite">Asking the control room.</p><p class="low"></p>
@@ -588,7 +593,7 @@ function project(p){
   v.innerHTML=`<div class="big disc">${img(p,'sync')}</div><div class="hd"><h1 class="t" tabindex="-1">${T(p)}</h1><p>${p.one}</p>${HAS(p)?'<button class="play" type="button">Watch the trailer</button>':''}</div>
   <div class="bd"><p class="lede">${p.lede}</p>${DEMO[p.k]?DEMO[p.k][0]:''}<dl>${p.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl><h2>Where it falls short</h2><p class="hon">${plain(p.honest)}</p>
   ${p.links.length?`<div class="ln">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div>`:''}
-  ${p.k==='qvit-exo'&&HS.length?HUNT_():''}${p.k==='sunfall'?ROOM+HOW:''}
+  ${p.k==='qvit-exo'?(HS.length?HUNT_():'')+QROOM:''}${p.k==='sunfall'?ROOM+HOW:''}
   <div class="more"><details><summary><span class="t">For engineers<i></i></span></summary><div class="op"><ul class="in"><li class="st">${e[0].join(', ')}</li>${e[1].map(x=>`<li>${x}</li>`).join('')}</ul></div></details>${HAS(p)?`<details><summary><span class="t">Trailer credits<i></i></span></summary><div class="op"><ul class="in">${CRED[p.k].map(x=>`<li>${cc(x)}</li>`).join('')}<li>Music: original, played on recorded instruments from VSCO 2 Community Edition (CC0)</li><li>Clips were cropped, turned, retimed and recoloured.</li></ul></div></details>`:''}</div></div>
   <nav class="next" aria-label="Next project"><a href="${nx.k}/"><span>Next</span><span class="t">${T(nx)}</span></a></nav>`;
   $('.next a',v).onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();leave(v,()=>{from=$('.next .t i',v).getBoundingClientRect();name=$('.next .t',v).getBoundingClientRect()},nx.k)};

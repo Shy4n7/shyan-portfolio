@@ -4,6 +4,7 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), bad = [];
 const need = new Set(['hunt.js', 'share.jpg', 'Shyan_Paul_Resume.pdf', 'moon/still.jpg', 'gpt/gpt.js', 'gpt/worker.js', 'gpt/gpt.bin', 'sql/worker.js', 'sql/sqlite3.wasm', 'galaxy/guess.webp']);
 for (const w of [2048, 4096]) for (const n of ['moon', 'relief']) need.add(`moon/${n}-${w}.webp`);
 for (const [, f] of html.matchAll(/fonts\/([\w-]+\.woff2)/g)) need.add(`fonts/${f}`);
+for (const f of ['index.html', 'room.css', 'room.js', 'data/totals.json', 'data/batches.csv', 'data/stars_searched.csv', 'data/signals_rejected.csv']) need.add(`qvit-exo/room/${f}`);
 const keys = [...html.matchAll(/\{k:'([\w-]+)'/g)].map(m => m[1]);
 for (const k of keys) for (const f of ['.jpg', '-start.jpg', '.mp4', '-tall.mp4', '-loop.mp4', '-mid.mp4']) need.add(`trailers/${k}${f}`);
 for (const k of keys) need.add(`share/${k}.jpg`);

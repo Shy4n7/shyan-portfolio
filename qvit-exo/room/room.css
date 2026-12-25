@@ -1,0 +1,86 @@
+/* The control room: one grey surface parted by hairlines, like a room lit by the Moon. The sky is the only
+   thing in full colour, a red globe. Aqua always marks what to look at now, and a bright red pill a failed check. */
+@font-face{font-family:Hanken;src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;
+  --bg:#111214;--panel:#18191c;--sky:#0c0d0e;--line:#2e3035;--ink:#f6f6f7;--soft:#b2b5bc;
+  --now:#4fe6f2;--nowink:#00262a;--nowtext:var(--now);--tick:var(--now);--ok:#74dd9b;--wait:#f5c45c;--no:#ff7a72;--noink:#2a0006;--badtext:#ffb3ba;
+  --globe1:#cc4840;--globe2:#a02c35;--globe3:#4d1020;--rim:#f0aaa0;--grid:rgba(255,228,220,.24);--star:#fff;--old:#ffd3c8;--lead:rgba(255,255,255,.42);--lens:#2b0b14;
+  --curve:#e9eaed;--band:rgba(233,234,237,.17);--verdict:#dfe1e6;--cell:#747982;--done:#f6f6f7;--track:#44474e;--btn:#26282c}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-tap-highlight-color:transparent;background:var(--bg)}
+body{height:max(100dvh,800px);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 15px/1.3 Hanken,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}ul,ol{list-style:none}a{color:inherit}canvas{display:block}
+button,canvas,.reel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:focus-visible{outline:3px solid var(--now);outline-offset:-3px}
+h2{font-size:16px;font-weight:600;line-height:1.2;display:flex;gap:12px;align-items:baseline}h2 span{font-weight:400;font-size:14px;opacity:.75}
+.say{font-size:14px;line-height:1.3;color:var(--soft)}
+
+header{flex:none;display:flex;align-items:center;gap:26px;min-height:62px;padding:9px 18px;border-bottom:1px solid var(--line)}
+.name{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.name a{color:inherit;text-decoration:none}
+h1{flex:1;font-size:25px;font-weight:500;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+.clock{text-align:right;line-height:1.05}.clock span{display:block;font-size:21px;font-weight:500}.clock small{font-size:13px;color:var(--soft)}
+.copy{font-size:14px;font-weight:500;color:var(--wait);border:1px solid currentColor;padding:4px 11px;border-radius:99px}
+.master{--tone:var(--ok);min-height:44px;padding:0 17px;border-radius:99px;background:var(--btn);font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px;white-space:nowrap}.master::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tone)}
+.part .master{--tone:var(--wait)}.bad .master{background:var(--no);color:var(--noink);--tone:var(--noink)}.bad h1{color:var(--badtext)}
+
+main{flex:1;min-height:0;display:grid;gap:1px;background:var(--line);grid-template-columns:minmax(290px,24fr) minmax(0,54fr) minmax(280px,24fr);grid-template-rows:minmax(0,1fr) minmax(220px,34%)}
+section{position:relative;overflow:hidden;background:var(--panel);padding:14px 18px;display:flex;flex-direction:column;gap:9px}
+.works{grid-area:1/1/2/2}.sky{grid-area:1/2/2/3;background:var(--sky)}.why{grid-area:1/3/2/4}.plot{grid-area:2/1/3/3;}.log{grid-area:2/3/3/4}
+.sky{order:-2}.plot{order:-1}.works{order:0}
+
+/* The sky */
+#globe{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#globe:active{cursor:grabbing}
+.sky h2,.target,.close,.key{position:relative;pointer-events:none}
+.target{max-width:215px}.target p{font-size:25px;font-weight:600;line-height:1.05;letter-spacing:-.015em}.target p small{display:block;font-size:15px;font-weight:600;letter-spacing:0;line-height:1.25;margin-top:5px;color:var(--nowtext)}
+dl div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid var(--line)}dl{margin-top:9px;font-size:14.5px;width:166px}dt{color:var(--soft)}dd{font-weight:500;white-space:nowrap}.target .no{color:var(--verdict)}
+.close{position:absolute;right:16px;top:14px;width:138px;text-align:center}.close canvas{width:138px;height:138px;border-radius:50%}figcaption{font-size:13px;color:var(--soft);margin-top:3px}
+.key{position:absolute;left:18px;bottom:12px;font-size:14px;color:var(--soft)}.key li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--star)}.key .old::before{width:7px;height:7px;margin:0 9px 1px 1px;background:var(--old)}
+
+/* Is everything working */
+#checks{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr)}
+#checks li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-top:1px solid var(--line);line-height:1.15}
+#checks b{display:block;font-weight:600}#checks small{display:block;font-size:13.5px;color:var(--soft)}
+.pill{--tone:var(--ok);display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--tone);white-space:nowrap}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.pill.wait{--tone:var(--wait)}.pill.wait::before{background:none;box-shadow:inset 0 0 0 2.5px currentColor}.pill.none{--tone:var(--soft)}.pill.none::before{height:3px;border-radius:2px}
+.pill.no{background:var(--no);color:var(--noink);padding:4px 11px;border-radius:99px}
+#line{flex:none;display:block;width:100%;height:38px;margin-top:2px}.works .say{margin-top:-7px}
+
+/* Why, and how often right */
+#counts{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr)}
+#counts li{display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line)}
+#counts button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;line-height:1.1;padding:1px 0 3px}#counts button b{font-size:18px;font-weight:600}
+.cells{display:flex;flex-wrap:wrap;gap:2px;cursor:pointer;padding-bottom:3px}.cells i{width:7px;height:6px;border-radius:2px;background:var(--cell)}.cells .on{background:var(--tick);box-shadow:0 0 0 2px var(--tick)}
+.yes button{color:var(--nowtext)}
+.odds{display:grid;grid-template-columns:1fr 1fr;gap:16px;line-height:1.15;border-top:1px solid var(--line);padding-top:7px}.odds b{display:block;font-size:30px;font-weight:500;line-height:1;letter-spacing:-.02em}.odds small{display:block;font-size:13.5px;color:var(--soft)}
+.odds i{display:block;height:6px;margin:5px 0 4px;background:linear-gradient(90deg,var(--curve) var(--p),var(--line) 0);border-radius:3px}
+
+/* The plot */
+.trace{flex:1;min-height:0;position:relative}.trace canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+
+.total{line-height:1.2}.total b{font-size:34px;font-weight:500;letter-spacing:-.02em;line-height:1;margin-right:4px}
+#log{flex:1;min-height:0;overflow-y:auto;font-size:14.5px}#log li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:5px 0}#log span:last-child{font-weight:500;white-space:nowrap}
+
+/* The deck that runs the replay */
+.deck{flex:none;display:grid;grid-template-columns:auto auto auto 1fr;grid-template-rows:minmax(0,1fr);gap:8px;height:62px;padding:8px 18px;border-top:1px solid var(--line)}
+.deck button{min-width:88px;border-radius:12px;background:var(--btn);font-weight:600;font-size:16px}.deck button:active{filter:brightness(1.35)}#run{min-width:108px;background:var(--ink);color:var(--bg)}#run[aria-pressed=false]{background:var(--now);color:var(--nowink)}
+.reel{cursor:pointer;touch-action:none;position:relative}.reel canvas{position:absolute;left:14px;top:0;width:calc(100% - 28px);height:100%}
+
+@media (min-width:1240px) and (max-height:800px){.why .say,.plot .say{display:none}}
+@media (max-width:1239px){
+  body{height:auto;padding-bottom:calc(64px + env(safe-area-inset-bottom))}header{flex-wrap:wrap;gap:10px 22px;padding:12px 18px}h1{order:9;flex-basis:100%}.name{margin-right:auto}
+  main{grid-template-columns:1fr 1fr;grid-template-rows:none}.sky{grid-area:auto/1/auto/3;height:clamp(330px,calc(100svh - 64px),min(74vw,560px))}.plot{grid-area:auto/1/auto/3;height:270px}.works,.why,.log{grid-area:auto}.log{grid-column:1/3}
+  #checks li{padding:8px 0}#counts li{padding:4px 0}#counts button{min-height:40px;align-items:center}.cells{gap:4px}.cells i{width:9px;height:9px}#log{overflow:visible}.say a{display:inline-block;padding:13px 6px;margin:-9px -2px}
+  .deck{position:fixed;z-index:5;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:calc(8px + env(safe-area-inset-bottom));background:var(--bg)}
+}
+@media (max-width:620px){
+  body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}header{padding:10px 14px 12px;gap:8px 12px}h1{font-size:25px;order:2}.clock{order:3;text-align:left;margin-right:auto}.master{order:4}.here{display:none}.clock span{font-size:18px}.clock small{font-size:12.5px}
+  main{display:flex;flex-direction:column}section{padding:14px}
+  .sky{height:auto;min-height:calc(100vw + 170px);padding-bottom:12px}.sky h2{order:1}#globe{height:calc(100vw - 6px);top:58px}
+  .target{order:2;max-width:none;margin-top:calc(100vw - 4px);display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;align-items:start}.target p{font-size:22px}dl{width:auto;margin:0}
+  .close{top:64px;right:8px;width:96px}.close canvas{width:96px;height:96px}figcaption{display:none}.key{top:38px;bottom:auto;left:14px;font-size:14px;display:flex;gap:18px}
+  .plot{height:262px}#checks li{min-height:52px}
+  .deck{grid-template-columns:1fr 1.2fr 1fr;height:calc(100px + env(safe-area-inset-bottom));padding:0 12px calc(9px + env(safe-area-inset-bottom));grid-template-rows:38px minmax(0,1fr)}.reel{grid-area:1/1/2/4}.deck button{min-width:0}
+}
+@media (max-width:374px){.target{grid-template-columns:1fr;gap:8px}.sky{min-height:calc(100vw + 230px)}}
