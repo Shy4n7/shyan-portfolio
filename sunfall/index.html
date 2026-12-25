@@ -7,7 +7,7 @@
 <base href="../">
 <script>{const b=document.querySelector('base');b.href=b.href}</script>
 <title>Sunfall, Shyan Paul</title>
-<meta name="description" content="The Sun throws out huge clouds, and most of them miss us. Sunfall reads NASA's records, gives each new cloud a chance of reaching Earth, and says when it would arrive. It grew out of my own research into why storm forecast scores look better than they are, which is now a preprint.">
+<meta name="description" content="The Sun throws out huge clouds, and most of them miss us. Sunfall reads NASA's records, gives each new cloud a chance of reaching Earth, and says when it would arrive. It grew out of my own research into why storm forecast scores look better than they are, which I've written up as a paper.">
 <link rel="canonical" href="https://shy4n7.github.io/shyan-portfolio/sunfall/">
 <meta property="og:title" content="Sunfall, Shyan Paul">
 <meta property="og:description" content="Will this solar storm hit Earth?">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Sunfall, with its picture in a circle">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Sunfall","description":"The Sun throws out huge clouds, and most of them miss us. Sunfall reads NASA's records, gives each new cloud a chance of reaching Earth, and says when it would arrive. It grew out of my own research into why storm forecast scores look better than they are, which is now a preprint.","url":"https://shy4n7.github.io/shyan-portfolio/sunfall/","image":"https://shy4n7.github.io/shyan-portfolio/share/sunfall.jpg","author":{"@type":"Person","name":"Shyan Paul","url":"https://shy4n7.github.io/shyan-portfolio/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Sunfall","description":"The Sun throws out huge clouds, and most of them miss us. Sunfall reads NASA's records, gives each new cloud a chance of reaching Earth, and says when it would arrive. It grew out of my own research into why storm forecast scores look better than they are, which I've written up as a paper.","url":"https://shy4n7.github.io/shyan-portfolio/sunfall/","image":"https://shy4n7.github.io/shyan-portfolio/share/sunfall.jpg","author":{"@type":"Person","name":"Shyan Paul","url":"https://shy4n7.github.io/shyan-portfolio/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23E2885D'/%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif-latin-400-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/ibm-plex-mono-latin-400-normal.woff2" crossorigin>
 <style>
@@ -161,7 +161,7 @@ try{const again=(performance.getEntriesByType('navigation')[0]||{}).type==='relo
 <script>
 const P = [
  {k:'sunfall', n:'Sunfall', one:'Will this solar storm hit Earth?', tags:['Forecasting','MLOps','Space weather'],
-  lede:'The Sun throws out huge clouds, and most of them miss us. Sunfall reads NASA\'s records, gives each new cloud a chance of reaching Earth, and says when it would arrive. It grew out of my own research into why storm forecast scores look better than they are, which is now a preprint.',
+  lede:'The Sun throws out huge clouds, and most of them miss us. Sunfall reads NASA\'s records, gives each new cloud a chance of reaching Earth, and says when it would arrive. It grew out of my own research into why storm forecast scores look better than they are, which I\'ve written up as a paper.',
   facts:[['91%','of calls right on 4,085 past clouds, each judged only with what was known that day. Always saying "miss" gets 87%'],['15 hrs','how far off its arrival time is, on average. A cloud takes 1 to 4 days to get here'],['10','checks watch NASA\'s records and the model, and ring when something looks wrong']],
   honest:'On close calls it\'s right only 58% of the time, a little better than a coin. The paper hasn\'t been peer reviewed. For real warnings, use NOAA.',
   links:[['Read the paper','room/sunfall-paper.pdf'],['Read the code','https://github.com/Shy4n7/Sunfall'],['See the forecast','room/index.html']]},
@@ -255,8 +255,8 @@ const ROOM=`<section class="hunt room" id="room"><h2 class="t">The control room<
 const HOW=`<section class="hunt how"><h2 class="t">How I got here<i></i></h2><p class="hon">The questions behind the paper.</p>
 <p>I was excited about auroras, so I decided to learn the whole process that makes one. I learned about solar flares, saw that they come as waves, and big ones too, and that gave me more questions.</p>
 <p>I wanted to know the difference between the storms that hit Earth and the ones that miss. Width and speed matter. But it felt like we had just found the patterns and pointed them out, and I wanted to give at least a simple solution. That led to the short formula Sunfall uses.</p>
-<p>Years back I learned about survivorship bias from a YouTube channel. I suddenly thought of it when I saw the same pattern in every paper: similar data to build the models, and similar data to measure them.</p>
-<p>Then nothing got past a wall at about 89%. I thought we were only measuring the recent storms, so why not go back to the old data? Many ideas failed there. Maybe the measurements, the units or the way they were collected didn't match the new ones, so I thought it was fair to bend the rules we had set. The last check still had to be on clouds the idea had never seen.</p>
+<p>Years back I learned about survivorship bias from a YouTube channel. I suddenly thought of it while reading about arrival times. The timing scores usually count only the clouds that arrived, and the warnings that never came true drop out. So I asked what happens when you count them too.</p>
+<p>Then nothing got past a wall at about 89%. I thought we were only measuring the recent storms, so why not go back to the old data? Many ideas failed there. Maybe the measurements, the units or the way they were collected didn't match the new ones, so I wrote new rules before the next test. The last check still had to be on clouds the idea had never seen.</p>
 <p>And one night, while I was trying to sleep, I remembered the Lagrange points I had learned about years before. A cloud has to pass the first one before it hits us. That led to the paper's table on late warnings.</p>
 <p class="hon">I worked on this with Claude, an AI assistant. The paper says which parts it did.</p></section>`;
 async function roomy(box){
